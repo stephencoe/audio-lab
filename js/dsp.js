@@ -1,0 +1,1 @@
+export function dominant(bins,rate,fft){let index=0,max=-Infinity;for(let i=Math.max(1,Math.ceil(20*fft/rate));i<bins.length;i++){if(bins[i]>max){max=bins[i];index=i;}}return max>-85?index*rate/fft:null;}export function rms(samples){let sum=0;for(const v of samples)sum+=v*v;return 20*Math.log10(Math.max(1e-8,Math.sqrt(sum/samples.length)));}
